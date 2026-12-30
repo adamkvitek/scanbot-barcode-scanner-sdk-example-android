@@ -34,9 +34,11 @@ fun AppCompatActivity.scanAndCountRoundViewSnippet() {
 
             override fun onScanAndCountFinished(barcodes: List<BarcodeItem>) {
                 continueScanningButton.isVisible = true
-                // `barcodes` contains only this round, `countedBarcodes` the counts of all rounds:
+                // The barcodes of this round:
+                Log.d("BarcodeScanner", "This round: ${barcodes.size}")
+                // The different barcodes of all rounds, with their counts:
                 val countedBarcodes = barcodeScanAndCountView.countedBarcodes
-                Log.d("BarcodeScanner", "This round: ${barcodes.size}, different barcodes: ${countedBarcodes.size}")
+                Log.d("BarcodeScanner", "All rounds: ${countedBarcodes.size}")
             }
         },
     )
@@ -57,7 +59,7 @@ fun AppCompatActivity.scanAndCountRoundViewSnippet() {
 
 fun scanAndCountBarcodeTypesViewSnippet(barcodeScanner: BarcodeScanner) {
     // @Tag("Barcode types for counting in views")
-    // Set the barcode types before you call initScanningBehavior(), which copies the scanner configuration:
+    // Set the barcode types before you call initScanningBehavior():
     barcodeScanner.setConfiguration(
         barcodeScanner.copyCurrentConfiguration().apply {
             setBarcodeFormats(listOf(BarcodeFormat.EAN_13))

@@ -22,10 +22,10 @@ fun AppCompatActivity.singleBarcodeViewSnippet(
         resultHandler = { result, _ ->
             result.onSuccess { data ->
                 data.barcodes.firstOrNull()?.let { barcode ->
-                    // Stop scanning after the first barcode. It turns on again when the camera reopens:
+                    // Stop scanning after the first barcode:
                     barcodeScannerView.viewController.isFrameProcessingEnabled = false
                     runOnUiThread {
-                        // Handle the barcode on the main thread here, for example open a result screen:
+                        // Handle the barcode here, for example open a result screen:
                         Log.d("BarcodeScanner", "Scanned: ${barcode.text}")
                     }
                 }
@@ -54,8 +54,9 @@ fun AppCompatActivity.multipleBarcodesViewSnippet(
         resultHandler = { result, _ ->
             result.onSuccess { data ->
                 runOnUiThread {
-                    // A barcode in view arrives again and again, so keep each one only once:
-                    scannedBarcodes = (scannedBarcodes + data.barcodes).distinctBy { it.text to it.format }
+                    // A barcode in view arrives repeatedly, so keep it only once:
+                    scannedBarcodes = (scannedBarcodes + data.barcodes)
+                        .distinctBy { it.text to it.format }
                 }
             }
             false
@@ -78,7 +79,7 @@ fun batchScanningViewSnippet(barcodeScannerView: BarcodeScannerView) {
 fun tinyBarcodesViewSnippet(barcodeScannerView: BarcodeScannerView) {
     // @Tag("Scanning tiny barcodes in views")
     barcodeScannerView.initCamera()
-    // Lock the focus at the shortest distance that the camera supports, before the camera opens:
+    // Lock the focus at the shortest distance that the camera supports:
     barcodeScannerView.cameraConfiguration.lockMinFocusDistance(true)
     // @EndTag("Scanning tiny barcodes in views")
 }
@@ -91,7 +92,7 @@ fun distantBarcodesViewSnippet(barcodeScannerView: BarcodeScannerView, barcodeSc
         resultHandler = null,
         callback = object : IBarcodeScannerViewCallback {
             override fun onCameraOpen() {
-                // Zoom in. A value above the maximum zoom of the camera results in the maximum:
+                // Zoom in. The camera limits the value to its maximum:
                 barcodeScannerView.cameraConfiguration.setPhysicalZoomRatio(20.0f)
             }
 

@@ -53,7 +53,10 @@ fun AppCompatActivity.viewfinderSafeAreaViewSnippet() {
     val barcodeScannerView = findViewById<BarcodeScannerView>(R.id.barcode_scanner_view)
     ViewCompat.setOnApplyWindowInsetsListener(barcodeScannerView) { _, insets ->
         val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-        barcodeScannerView.finderViewController.setSafeAreaInset(top = systemBars.top, bottom = systemBars.bottom)
+        barcodeScannerView.finderViewController.setSafeAreaInset(
+            top = systemBars.top,
+            bottom = systemBars.bottom,
+        )
         insets
     }
     // @EndTag("Safe area for the system bars")
@@ -101,7 +104,7 @@ fun AppCompatActivity.contentBelowViewfinderViewSnippet(barcodeScannerView: Barc
 }
 
 // @Tag("Viewfinder for the barcode type in views")
-// Call this function after initCamera(), and again when the user switches the barcode type:
+// Call this function after initCamera() and each time the barcode type changes:
 fun setBarcodeType(
     barcodeScannerView: BarcodeScannerView,
     barcodeScanner: BarcodeScanner,

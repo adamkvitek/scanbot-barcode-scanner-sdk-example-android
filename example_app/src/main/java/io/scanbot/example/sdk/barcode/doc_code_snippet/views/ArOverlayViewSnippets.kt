@@ -39,7 +39,7 @@ fun arOverlayAppearanceViewSnippet(barcodeScannerView: BarcodeScannerView) {
     // @Tag("AR Overlay appearance in views")
     barcodeScannerView.selectionOverlayController.setBarcodeAppearanceDelegate { barcodeItem, proposedAppearance ->
         proposedAppearance.copy(
-            // Set the text of the label here, for example the barcode value or a product name:
+            // Set the text of the label here, for example a product name:
             textOverride = barcodeItem.textWithExtension,
             // Set to true to highlight a barcode, for example every QR code:
             shouldHighlight = barcodeItem.format == BarcodeFormat.QR_CODE,

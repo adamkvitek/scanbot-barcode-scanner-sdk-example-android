@@ -37,7 +37,7 @@ class MinimalBarcodeScannerSnippetActivity : AppCompatActivity() {
             resultHandler = { result, _ ->
                 result.onSuccess { data ->
                     data.barcodes.firstOrNull()?.let { barcode ->
-                        // This is a background thread, so change views on the main thread:
+                        // Change views on the main thread:
                         runOnUiThread { resultText.text = barcode.text }
                     }
                 }
@@ -124,7 +124,7 @@ fun AppCompatActivity.flashlightAndZoomViewSnippet(
         resultHandler = null,
         callback = object : IBarcodeScannerViewCallback {
             override fun onCameraOpen() {
-                // The flashlight and the zoom reset each time the camera opens, so set them again:
+                // Both reset each time the camera opens, so set them again:
                 barcodeScannerView.viewController.useFlash(flashEnabled)
                 barcodeScannerView.cameraConfiguration.setPhysicalZoomRatio(zoomLevel)
             }
