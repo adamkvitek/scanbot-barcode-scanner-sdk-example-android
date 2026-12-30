@@ -42,7 +42,7 @@ fun AppCompatActivity.multipleBarcodesViewSnippet(
     barcodeScanner: BarcodeScanner,
 ) {
     // @Tag("Scanning multiple barcodes in views")
-    val scannedBarcodes = mutableListOf<BarcodeItem>()
+    var scannedBarcodes = listOf<BarcodeItem>()
 
     barcodeScannerView.initCamera()
     // Remove the viewfinder, so that every barcode in the camera image is read:
@@ -54,12 +54,8 @@ fun AppCompatActivity.multipleBarcodesViewSnippet(
         resultHandler = { result, _ ->
             result.onSuccess { data ->
                 runOnUiThread {
-                    data.barcodes.forEach { barcode ->
-                        // A barcode in view arrives again and again, so add only the new ones:
-                        if (scannedBarcodes.none { it.text == barcode.text && it.format == barcode.format }) {
-                            scannedBarcodes.add(barcode)
-                        }
-                    }
+                    // A barcode in view arrives again and again, so keep each one only once:
+                    scannedBarcodes = (scannedBarcodes + data.barcodes).distinctBy { it.text to it.format }
                 }
             }
             false
@@ -76,7 +72,6 @@ fun batchScanningViewSnippet(barcodeScannerView: BarcodeScannerView) {
     barcodeScannerView.finderViewController.setRequiredAspectRatios(listOf(AspectRatio(2.0, 1.0)))
     // Pass on the barcodes of every camera image, not only one result per second:
     barcodeScannerView.viewController.barcodeScanningInterval = 0
-    // Then call initScanningBehavior() with the result handler from the example for multiple barcodes
     // @EndTag("Batch scanning in views")
 }
 

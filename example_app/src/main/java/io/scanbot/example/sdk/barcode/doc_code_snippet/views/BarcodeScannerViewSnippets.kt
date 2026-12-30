@@ -143,7 +143,6 @@ fun AppCompatActivity.pauseScanningViewSnippet(
 ) {
     // @Tag("Pause scanning in views")
     val resumeButton = findViewById<Button>(R.id.resume_button)
-    var scanningPaused = false
 
     barcodeScannerView.initCamera()
     barcodeScannerView.initScanningBehavior(
@@ -154,7 +153,6 @@ fun AppCompatActivity.pauseScanningViewSnippet(
                     // Pause scanning. The camera keeps running:
                     barcodeScannerView.viewController.isFrameProcessingEnabled = false
                     runOnUiThread {
-                        scanningPaused = true
                         resumeButton.text = "Scanned: ${barcode.text}. Scan next"
                         resumeButton.isVisible = true
                     }
@@ -162,22 +160,12 @@ fun AppCompatActivity.pauseScanningViewSnippet(
             }
             false
         },
-        callback = object : IBarcodeScannerViewCallback {
-            override fun onCameraOpen() {
-                // Scanning turns on each time the camera opens, so keep the pause:
-                barcodeScannerView.viewController.isFrameProcessingEnabled = !scanningPaused
-            }
-
-            // Not needed in this example:
-            override fun onPictureTaken(image: ImageRef, captureInfo: CaptureInfo) {}
-            override fun onSelectionOverlayBarcodeClicked(barcodeItem: BarcodeItem) {}
-        },
+        callback = null,
     )
     // @EndTag("Pause scanning in views")
 
     // @Tag("Resume scanning in views")
     resumeButton.setOnClickListener {
-        scanningPaused = false
         resumeButton.isVisible = false
         barcodeScannerView.viewController.isFrameProcessingEnabled = true
     }
@@ -208,7 +196,7 @@ fun takePictureViewSnippet(
         resultHandler = null,
         callback = object : IBarcodeScannerViewCallback {
             override fun onPictureTaken(image: ImageRef, captureInfo: CaptureInfo) {
-                // This is a background thread. Handle the picture here, for example save it:
+                // Handle the picture here, for example save it. This is a background thread
             }
 
             // Not needed in this example:
