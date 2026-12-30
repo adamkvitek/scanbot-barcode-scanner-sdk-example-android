@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -84,23 +83,20 @@ fun ViewfinderContentSnippet() {
 // @Tag("Viewfinder for the barcode type")
 @Composable
 fun ViewfinderForBarcodeTypeSnippet(scanQrCodes: Boolean) {
-    // Create the scanner again when the barcode type changes, so that the new formats apply:
-    key(scanQrCodes) {
-        BarcodeScannerCustomUI(
-            modifier = Modifier.fillMaxSize(),
-            // Accept only QR codes or only 1D barcodes here:
-            barcodeScannerConfiguration = BarcodeScannerConfiguration(
-                barcodeFormatConfigurations = listOf(
-                    BarcodeFormatCommonConfiguration.default().copy(
-                        formats = if (scanQrCodes) listOf(BarcodeFormat.QR_CODE) else BarcodeFormats.oned,
-                    ),
+    BarcodeScannerCustomUI(
+        modifier = Modifier.fillMaxSize(),
+        // Accept only QR codes or only 1D barcodes here:
+        barcodeScannerConfiguration = BarcodeScannerConfiguration(
+            barcodeFormatConfigurations = listOf(
+                BarcodeFormatCommonConfiguration.default().copy(
+                    formats = if (scanQrCodes) listOf(BarcodeFormat.QR_CODE) else BarcodeFormats.oned,
                 ),
             ),
-            finderConfiguration = FinderConfiguration(
-                // Use a square viewfinder for QR codes and a wide one for 1D barcodes here:
-                aspectRatio = if (scanQrCodes) AspectRatio(1.0, 1.0) else AspectRatio(3.0, 1.0),
-            ),
-        )
-    }
+        ),
+        finderConfiguration = FinderConfiguration(
+            // Use a square viewfinder for QR codes and a wide one for 1D barcodes here:
+            aspectRatio = if (scanQrCodes) AspectRatio(1.0, 1.0) else AspectRatio(3.0, 1.0),
+        ),
+    )
 }
 // @EndTag("Viewfinder for the barcode type")

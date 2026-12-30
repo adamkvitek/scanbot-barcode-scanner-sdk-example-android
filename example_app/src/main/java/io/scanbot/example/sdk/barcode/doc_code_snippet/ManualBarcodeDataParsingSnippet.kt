@@ -9,6 +9,8 @@ import android.content.Context
 import io.scanbot.sdk.barcode_scanner.ScanbotBarcodeScannerSDK
 
 fun manualBarcodeDataParsing(context: Context, barcodeString: String) {
+    // @Tag("Parsing a barcode value")
     val scanbotSDK = ScanbotBarcodeScannerSDK(context);
     scanbotSDK.createBarcodeDocumentParser().getOrNull()?.parse(barcodeString)
+    // @EndTag("Parsing a barcode value")
 }
