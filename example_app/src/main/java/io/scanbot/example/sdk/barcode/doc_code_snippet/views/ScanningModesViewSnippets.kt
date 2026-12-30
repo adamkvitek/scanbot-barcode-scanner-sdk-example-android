@@ -70,7 +70,8 @@ fun batchScanningViewSnippet(barcodeScannerView: BarcodeScannerView) {
     // @Tag("Batch scanning in views")
     barcodeScannerView.initCamera()
     // Read only the barcodes inside a wide viewfinder:
-    barcodeScannerView.finderViewController.setRequiredAspectRatios(listOf(AspectRatio(2.0, 1.0)))
+    barcodeScannerView.finderViewController
+        .setRequiredAspectRatios(listOf(AspectRatio(2.0, 1.0)))
     // Pass on the barcodes of every camera image, not only one result per second:
     barcodeScannerView.viewController.barcodeScanningInterval = 0
     // @EndTag("Batch scanning in views")

@@ -145,7 +145,7 @@ fun PauseScanningSnippet() {
 fun ArOverlayInCameraViewSnippet() {
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
-        // Remove the viewfinder, so that the AR Overlay marks every barcode in the camera image:
+        // Remove the viewfinder, so that the AR Overlay marks every barcode:
         finderConfiguration = null,
         // Enable low latency tracking to make the AR overlay follow barcodes faster
         barcodeScannerConfiguration = BarcodeScannerConfiguration(lowLatencyTracking = true),

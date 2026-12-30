@@ -69,7 +69,10 @@ fun ViewfinderContentSnippet() {
             },
             // Content between the viewfinder and the bottom edge of the camera view:
             bottomContent = {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Button(onClick = { /* Handle the click here */ }) {
                         Text("Enter code manually")
                     }
@@ -89,13 +92,21 @@ fun ViewfinderForBarcodeTypeSnippet(scanQrCodes: Boolean) {
         barcodeScannerConfiguration = BarcodeScannerConfiguration(
             barcodeFormatConfigurations = listOf(
                 BarcodeFormatCommonConfiguration.default().copy(
-                    formats = if (scanQrCodes) listOf(BarcodeFormat.QR_CODE) else BarcodeFormats.oned,
+                    formats = if (scanQrCodes) {
+                        listOf(BarcodeFormat.QR_CODE)
+                    } else {
+                        BarcodeFormats.oned
+                    },
                 ),
             ),
         ),
         finderConfiguration = FinderConfiguration(
             // Use a square viewfinder for QR codes and a wide one for 1D barcodes here:
-            aspectRatio = if (scanQrCodes) AspectRatio(1.0, 1.0) else AspectRatio(3.0, 1.0),
+            aspectRatio = if (scanQrCodes) {
+                AspectRatio(1.0, 1.0)
+            } else {
+                AspectRatio(3.0, 1.0)
+            },
         ),
     )
 }

@@ -27,9 +27,12 @@ class MinimalBarcodeScannerSnippetActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.doc_snippet_views_barcode_scanner)
-        val barcodeScannerView = findViewById<BarcodeScannerView>(R.id.barcode_scanner_view)
+        val barcodeScannerView =
+            findViewById<BarcodeScannerView>(R.id.barcode_scanner_view)
         val resultText = findViewById<TextView>(R.id.result_text)
-        val barcodeScanner = ScanbotBarcodeScannerSDK(this).createBarcodeScanner().getOrThrow()
+        val barcodeScanner = ScanbotBarcodeScannerSDK(this)
+            .createBarcodeScanner()
+            .getOrThrow()
 
         barcodeScannerView.initCamera()
         barcodeScannerView.initScanningBehavior(
@@ -52,18 +55,20 @@ class MinimalBarcodeScannerSnippetActivity : AppCompatActivity() {
 // @Tag("Camera permission in views")
 class CameraPermissionSnippetActivity : AppCompatActivity() {
 
-    private val cameraPermissionRequest =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) {
-                showBarcodeScanner()
-            } else {
-                // Show your own view that explains why the app needs the camera here
-            }
+    private val cameraPermissionRequest = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            showBarcodeScanner()
+        } else {
+            // Show your own view that explains why the app needs the camera here
         }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val permission = ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+        val permission =
+            ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
         if (permission == PackageManager.PERMISSION_GRANTED) {
             showBarcodeScanner()
         } else {
@@ -74,11 +79,18 @@ class CameraPermissionSnippetActivity : AppCompatActivity() {
     // The camera doesn't start if the view exists before the user grants the permission
     private fun showBarcodeScanner() {
         setContentView(R.layout.doc_snippet_views_barcode_scanner)
-        val barcodeScannerView = findViewById<BarcodeScannerView>(R.id.barcode_scanner_view)
-        val barcodeScanner = ScanbotBarcodeScannerSDK(this).createBarcodeScanner().getOrThrow()
+        val barcodeScannerView =
+            findViewById<BarcodeScannerView>(R.id.barcode_scanner_view)
+        val barcodeScanner = ScanbotBarcodeScannerSDK(this)
+            .createBarcodeScanner()
+            .getOrThrow()
         barcodeScannerView.initCamera()
         // Pass your result handler instead of null to receive the barcodes:
-        barcodeScannerView.initScanningBehavior(barcodeScanner, resultHandler = null, callback = null)
+        barcodeScannerView.initScanningBehavior(
+            barcodeScanner,
+            resultHandler = null,
+            callback = null,
+        )
     }
 }
 // @EndTag("Camera permission in views")

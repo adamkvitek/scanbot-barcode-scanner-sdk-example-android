@@ -37,25 +37,26 @@ fun arOverlayTapsViewSnippet(barcodeScannerView: BarcodeScannerView, barcodeScan
 
 fun arOverlayAppearanceViewSnippet(barcodeScannerView: BarcodeScannerView) {
     // @Tag("AR Overlay appearance in views")
-    barcodeScannerView.selectionOverlayController.setBarcodeAppearanceDelegate { barcodeItem, proposedAppearance ->
-        proposedAppearance.copy(
-            // Set the text of the label here, for example a product name:
-            textOverride = barcodeItem.textWithExtension,
-            // Set to true to highlight a barcode, for example every QR code:
-            shouldHighlight = barcodeItem.format == BarcodeFormat.QR_CODE,
-            // Modify the style of the outline here:
-            polygonStyle = proposedAppearance.polygonStyle.copy(
-                strokeColor = Color.RED,
-                strokeHighlightedColor = Color.GREEN,
-            ),
-            // Modify the style of the label here:
-            textStyle = proposedAppearance.textStyle.copy(
-                textColor = Color.WHITE,
-                textHighlightedColor = Color.BLACK,
-                textContainerColor = Color.RED,
-                textContainerHighlightedColor = Color.GREEN,
-            ),
-        )
-    }
+    barcodeScannerView.selectionOverlayController
+        .setBarcodeAppearanceDelegate { barcodeItem, proposedAppearance ->
+            proposedAppearance.copy(
+                // Set the text of the label here, for example a product name:
+                textOverride = barcodeItem.textWithExtension,
+                // Set to true to highlight a barcode, for example every QR code:
+                shouldHighlight = barcodeItem.format == BarcodeFormat.QR_CODE,
+                // Modify the style of the outline here:
+                polygonStyle = proposedAppearance.polygonStyle.copy(
+                    strokeColor = Color.RED,
+                    strokeHighlightedColor = Color.GREEN,
+                ),
+                // Modify the style of the label here:
+                textStyle = proposedAppearance.textStyle.copy(
+                    textColor = Color.WHITE,
+                    textHighlightedColor = Color.BLACK,
+                    textContainerColor = Color.RED,
+                    textContainerHighlightedColor = Color.GREEN,
+                ),
+            )
+        }
     // @EndTag("AR Overlay appearance in views")
 }

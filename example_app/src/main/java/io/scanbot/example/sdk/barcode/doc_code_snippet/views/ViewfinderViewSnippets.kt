@@ -24,9 +24,9 @@ import io.scanbot.sdk.geometry.AspectRatio
 fun AppCompatActivity.viewfinderSettingsViewSnippet(barcodeScannerView: BarcodeScannerView) {
     // @Tag("Viewfinder settings in views")
     barcodeScannerView.initCamera()
-    // The viewfinder takes sizes in pixels, so convert dp values with the screen density:
+    // The viewfinder takes sizes in pixels, so convert the dp values:
     val density = resources.displayMetrics.density
-    // Change the settings after initCamera(), because it resets the viewfinder to a square:
+    // Change the settings after initCamera(), because it resets the shape:
     barcodeScannerView.finderViewController.apply {
         setRequiredAspectRatios(listOf(AspectRatio(3.0, 1.0)))
         // Keep at least 48 dp between the viewfinder and the top of the safe area:
@@ -97,7 +97,10 @@ fun AppCompatActivity.contentBelowViewfinderViewSnippet(barcodeScannerView: Barc
     }
     // A button passed directly doesn't react to taps, so put it in a container:
     val container = FrameLayout(this).apply {
-        addView(button, FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER))
+        addView(
+            button,
+            FrameLayout.LayoutParams(WRAP_CONTENT, WRAP_CONTENT, Gravity.CENTER),
+        )
     }
     barcodeScannerView.finderViewController.addBottomPlaceholder(container)
     // @EndTag("Button below the viewfinder")
@@ -113,7 +116,9 @@ fun setBarcodeType(
     // Accept only QR codes or only 1D barcodes:
     barcodeScanner.setConfiguration(
         barcodeScanner.copyCurrentConfiguration().apply {
-            setBarcodeFormats(if (scanQrCodes) listOf(BarcodeFormat.QR_CODE) else BarcodeFormats.oned)
+            setBarcodeFormats(
+                if (scanQrCodes) listOf(BarcodeFormat.QR_CODE) else BarcodeFormats.oned,
+            )
         },
     )
     // Use a square viewfinder for QR codes and a wide one for 1D barcodes:

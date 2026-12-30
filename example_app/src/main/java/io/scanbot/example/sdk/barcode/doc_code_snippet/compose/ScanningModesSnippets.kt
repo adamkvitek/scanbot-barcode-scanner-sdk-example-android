@@ -43,13 +43,16 @@ fun MultipleBarcodesSnippet() {
     val scannedBarcodes = remember { mutableStateListOf<BarcodeItem>() }
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
-        // Remove the viewfinder here, so that every barcode in the camera image is read:
+        // Remove the viewfinder here to read every barcode in the camera image:
         finderConfiguration = null,
         onBarcodeScanningResult = { result ->
             result.onSuccess { data ->
                 data.barcodes.forEach { barcode ->
                     // Add each new barcode to the list here:
-                    if (scannedBarcodes.none { it.text == barcode.text && it.format == barcode.format }) {
+                    val isNew = scannedBarcodes.none {
+                        it.text == barcode.text && it.format == barcode.format
+                    }
+                    if (isNew) {
                         scannedBarcodes.add(barcode)
                         Log.d("BarcodeScanner", "Scanned: ${barcode.text}")
                     }
@@ -73,7 +76,10 @@ fun BatchScanningSnippet() {
             result.onSuccess { data ->
                 data.barcodes.forEach { barcode ->
                     // Add each new barcode to the list here:
-                    if (scannedBarcodes.none { it.text == barcode.text && it.format == barcode.format }) {
+                    val isNew = scannedBarcodes.none {
+                        it.text == barcode.text && it.format == barcode.format
+                    }
+                    if (isNew) {
                         scannedBarcodes.add(barcode)
                         Log.d("BarcodeScanner", "Scanned: ${barcode.text}")
                     }
@@ -100,7 +106,7 @@ fun TinyBarcodesSnippet() {
 fun DistantBarcodesSnippet() {
     BarcodeScannerCustomUI(
         modifier = Modifier.fillMaxSize(),
-        // Zoom in here. A value above the maximum zoom of the camera results in the maximum:
+        // Zoom in here. The camera limits the value to its maximum:
         zoomLevel = 20.0f,
     )
 }

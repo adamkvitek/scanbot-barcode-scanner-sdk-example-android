@@ -19,10 +19,13 @@ import io.scanbot.sdk.barcode_scanner.ScanbotBarcodeScannerSDK
 
 fun AppCompatActivity.scanAndCountRoundViewSnippet() {
     // @Tag("Counting a round in views")
-    val barcodeScanAndCountView = findViewById<BarcodeScanAndCountView>(R.id.barcode_scanner_view)
+    val barcodeScanAndCountView =
+        findViewById<BarcodeScanAndCountView>(R.id.barcode_scanner_view)
     val scanAndCountButton = findViewById<Button>(R.id.button_scan_and_count)
     val continueScanningButton = findViewById<Button>(R.id.button_continue_scanning)
-    val barcodeScanner = ScanbotBarcodeScannerSDK(this).createBarcodeScanner().getOrThrow()
+    val barcodeScanner = ScanbotBarcodeScannerSDK(this)
+        .createBarcodeScanner()
+        .getOrThrow()
 
     barcodeScanAndCountView.initCamera()
     barcodeScanAndCountView.initScanningBehavior(
@@ -73,19 +76,26 @@ fun scanAndCountExpectedBarcodesViewSnippet(barcodeScanAndCountView: BarcodeScan
     // The barcode values that you expect, for example from your stock list:
     val expectedValues = setOf("3611234567893", "3618888888886")
 
-    barcodeScanAndCountView.counterOverlayController.setBarcodeAppearanceDelegate { barcodeItem, proposedAppearance ->
-        proposedAppearance.copy(
-            isAccepted = barcodeItem.text in expectedValues,
-            // Outline the barcodes that aren't on the list in red:
-            polygonStyle = proposedAppearance.polygonStyle.copy(strokeDeclinedColor = Color.RED),
-        )
-    }
+    barcodeScanAndCountView.counterOverlayController
+        .setBarcodeAppearanceDelegate { barcodeItem, proposedAppearance ->
+            proposedAppearance.copy(
+                isAccepted = barcodeItem.text in expectedValues,
+                // Outline the barcodes that aren't on the list in red:
+                polygonStyle = proposedAppearance.polygonStyle.copy(
+                    strokeDeclinedColor = Color.RED,
+                ),
+            )
+        }
     // @EndTag("Accepting the barcodes on the list")
 
     // @Tag("Checkmark only on the barcodes on the list")
     barcodeScanAndCountView.counterOverlayController.setBarcodeItemViewBinder(
         object : BarcodePolygonsStaticView.BarcodeItemViewBinder {
-            override fun bindView(view: View, barcodeItem: BarcodeItem, isBarcodeAccepted: Boolean) {
+            override fun bindView(
+                view: View,
+                barcodeItem: BarcodeItem,
+                isBarcodeAccepted: Boolean,
+            ) {
                 // `view` is the checkmark:
                 view.isInvisible = !isBarcodeAccepted
             }
@@ -96,15 +106,16 @@ fun scanAndCountExpectedBarcodesViewSnippet(barcodeScanAndCountView: BarcodeScan
 
 fun scanAndCountOutlineStyleViewSnippet(barcodeScanAndCountView: BarcodeScanAndCountView) {
     // @Tag("Outline style for counting in views")
-    barcodeScanAndCountView.counterOverlayController.setBarcodeAppearanceDelegate { _, proposedAppearance ->
-        proposedAppearance.copy(
-            // Magenta outlines with a light magenta fill:
-            polygonStyle = proposedAppearance.polygonStyle.copy(
-                strokeColor = Color.MAGENTA,
-                fillColor = Color.argb(80, 255, 0, 255),
-                useFill = true,
-            ),
-        )
-    }
+    barcodeScanAndCountView.counterOverlayController
+        .setBarcodeAppearanceDelegate { _, proposedAppearance ->
+            proposedAppearance.copy(
+                // Magenta outlines with a light magenta fill:
+                polygonStyle = proposedAppearance.polygonStyle.copy(
+                    strokeColor = Color.MAGENTA,
+                    fillColor = Color.argb(80, 255, 0, 255),
+                    useFill = true,
+                ),
+            )
+        }
     // @EndTag("Outline style for counting in views")
 }
